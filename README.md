@@ -21,11 +21,15 @@
 
 <br/>
 
-Hey, I'm Shiva, a Computer Engineering student who's curious about how technology works—and how it breaks. That curiosity led me to cybersecurity, where I enjoy building things, exploring ideas, and learning something new.
+Hey, I'm Shivaji, a techy guy who's curious about how technology works and how it breaks. That curiosity led me to cybersecurity, where I enjoy building things, exploring ideas, and learning something new.
 
-Away from academics, I'm interested in psychology, philosophy, and the occasional deep internet rabbit hole. I also enjoy meeting people who think differently.
+Away from professional stuff, I'm interested in psychology, philosophy, and the occasional deep internet rabbit hole. I also enjoy meeting people who think differently :)
 
-[Visit my portfolio](https://shivaji-rathod.shivaji-rathod-in.workers.dev/)
+<p align="center">
+  <a href="https://shivaji-rathod.shivaji-rathod-in.workers.dev/">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=15&duration=2400&pause=1100&color=3FB950&background=0D2818&center=true&vCenter=true&width=300&height=48&lines=VISIT+MY+WEBSITE+%E2%86%97" alt="Visit my portfolio" />
+  </a>
+</p>
 
 <br/>
 
@@ -198,6 +202,6 @@ NASA VDP Hall of Fame — recognized for a **P1 critical authentication-bypass d
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:0d2818&height=80&section=footer&text=The+logs+always+tell+the+truth.&fontSize=12&fontColor=6e7681&fontAlignY=65"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:0d2818,100:0d1117&height=160&section=footer&text=THE+LOGS+ALWAYS+TELL+THE+TRUTH&fontSize=20&fontColor=3fb950&animation=fadeIn&fontAlignY=50&desc=Stay+curious.+Keep+building.+Question+everything.&descSize=12&descColor=8b949e&descAlignY=75"/>
 
 </div>
