@@ -21,17 +21,11 @@
 
 <br/>
 
-```zsh
-┌──(kaal㉿system)-[~]
-└─$ whoami
+Hey, I'm Shiva, a Computer Engineering student who's curious about how technology works—and how it breaks. That curiosity led me to cybersecurity, where I enjoy building things, exploring ideas, and learning something new.
 
-  Security engineer. System builder. I write code that defends infrastructure
-  and tools that find what others miss. Currently: cloud security engineering,
-  bug bounty, CTF, and post-quantum cryptography research.
+Away from academics, I'm interested in psychology, philosophy, and the occasional deep internet rabbit hole. I also enjoy meeting people who think differently.
 
-┌──(kaal㉿system)-[~]
-└─$ █
-```
+[Visit my portfolio](https://shivaji-rathod.shivaji-rathod-in.workers.dev/)
 
 <br/>
 
@@ -75,7 +69,27 @@ Secure case management platform piloting at Warje Police Station, Pune. Role-bas
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+**[eBPF Threat Detector](https://github.com/shivajirathod007/eBPF-threat-detector)**
+`eBPF · Linux · MITRE ATT&CK`
+
+Runtime threat detection system that monitors process, file, and network activity at the Linux kernel level, then flags suspicious behavior using MITRE ATT&CK-mapped rules.
+
+</td>
+<td width="50%" valign="top">
+
+**[Pahredaar](https://github.com/KVarad777/Pahredaar)**
+`AI · PyTorch · GraphSAGE · LightGBM`
+
+**Contributor** — Autonomous red-vs-blue fraud simulation and defense for UPI and digital payments, with AI-generated attack scenarios, a multi-model detection system, and a real-time SIEM dashboard.
+
+</td>
+</tr>
 </table>
+
+<p align="center"><a href="https://github.com/shivajirathod007?tab=repositories"><strong>See more projects →</strong></a></p>
 
 ---
 
@@ -179,62 +193,6 @@ NASA VDP Hall of Fame — recognized for a **P1 critical authentication-bypass d
   </a>
 </div>
 <!-- gcp-stats-end -->
-
----
-
-### ⬡ Current Focus
-
-```zsh
-┌──(kaal㉿system)-[~/ops]
-└─$ cat status.log
-
-  [ ACTIVE ]   Cloud Security Engineering
-  [ ACTIVE ]   Bug Bounty — web app and API attack surface
-  [ ACTIVE ]   CTF — binary exploitation, crypto, web
-  [ ACTIVE ]   Post-Quantum Cryptography Research
-  [ ONGOING ]  TRINETRA — expanding scan coverage and CBOM tooling
-```
-
----
-
-### ⬡ Certifications & Training
-
-```zsh
-┌──(kaal㉿system)-[~/credentials]
-└─$ cat certifications.json
-{
-  "certifications": [
-    {
-      "name": "Google Cloud Cybersecurity Certificate (Path)",
-      "issuer": "Google",
-      "status": "In Progress (Diamond League, 3500+ points)",
-      "completed_courses": [
-        "Introduction to Security Principles in Cloud Computing"
-      ]
-    },
-    {
-      "name": "Cyber Threat Intelligence (CTI)",
-      "issuer": "Arcx",
-      "year": "2025",
-      "skills": ["Threat Hunting", "ATT&CK Mapping", "OSINT", "IOC Analysis"]
-    },
-    {
-      "name": "Computer Forensics & DFIR",
-      "issuer": "Udemy",
-      "year": "2025",
-      "skills": ["Memory Forensics", "Incident Response", "Log Auditing", "Autopsy"]
-    }
-  ]
-}
-```
-
-#### ⬡ Highlighted Courses & Paths
-
-* **Google Cloud Cybersecurity Pathway** (In Progress)
-  * *Course 1: Introduction to Security Principles in Cloud Computing* — Completed. Focuses on security lifecycle, cloud transition architecture, automated tools for cloud security analysts, and GCP IAM policies.
-* **TryHackMe Training Paths**
-  * *Pre-Security Path* (Completed) — Foundational networks (OSI model, HTTP in-detail, LAN routing) and Linux system fundamentals.
-  * *Intro to Cyber Security* (Completed) — Web app security basics, defensive operations, and threat model foundations.
 
 ---
 
