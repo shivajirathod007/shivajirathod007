@@ -41,27 +41,6 @@ JS_EXTRACT_STATS = r"""
 }
 """
 
-JS_FIND_HEATMAP = """
-() => {
-  const divs = Array.from(document.querySelectorAll('div'));
-  let best = null;
-  let minArea = Infinity;
-  for (const div of divs) {
-    const rect = div.getBoundingClientRect();
-    const area = rect.width * rect.height;
-    if (rect.height < 150 || rect.width < 500) continue; // must be a large container card
-    const text = div.innerText || '';
-    if (text.includes('Yearly activity') && (div.querySelector('svg') || div.querySelectorAll('*').length > 50)) {
-      if (area < minArea) {
-        minArea = area;
-        best = div;
-      }
-    }
-  }
-  return best;
-}
-"""
-
 def generate_svg(stats):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120" fill="none">
   <style>
@@ -180,10 +159,8 @@ async def run(username, dry_run=False):
         # Set up response interceptors to capture TryHackMe API payloads passively
         profile_data = None
         rooms_data = None
-        yearly_activity_data = None
-        
         async def handle_response(response):
-            nonlocal profile_data, rooms_data, yearly_activity_data
+            nonlocal profile_data, rooms_data
             url = response.url
             if "api/v2/public-profile?username=" in url:
                 try:
@@ -197,12 +174,6 @@ async def run(username, dry_run=False):
                     print("Intercepted completed-rooms API response!")
                 except Exception as e:
                     print(f"Failed to parse completed-rooms JSON: {e}")
-            elif "api/v2/public-profile/yearly-activity?username=" in url:
-                try:
-                    yearly_activity_data = await response.json()
-                    print("Intercepted yearly-activity API response!")
-                except Exception as e:
-                    print(f"Failed to parse yearly-activity JSON: {e}")
 
         page.on("response", handle_response)
         
@@ -295,44 +266,6 @@ async def run(username, dry_run=False):
         for idx, r in enumerate(top_rooms):
             print(f" {idx+1}. {r['name']} ({r['link']})")
             
-        # Navigate to Yearly Activity
-        url_activity = f"https://tryhackme.com/p/{username}?tab=yearly-activity"
-        print(f"Navigating to: {url_activity}")
-        try:
-            await page.goto(url_activity, wait_until="domcontentloaded", timeout=45000)
-            await page.wait_for_selector("text=Yearly activity", timeout=25000)
-            
-            # Wait up to 10 seconds for yearly activity API response to be intercepted
-            print("Waiting for yearly activity API response...")
-            for _ in range(20):
-                await page.wait_for_timeout(500)
-                if yearly_activity_data:
-                    break
-            
-            # Give heatmap additional time to render
-            await page.wait_for_timeout(2000)
-        except Exception as e:
-            print(f"Yearly activity page navigation warning: {e}. Attempting to proceed...")
-            
-        # Screenshot Yearly Activity heatmap
-        print("Locating Yearly Activity heatmap container...")
-        heatmap_handle = await page.evaluate_handle(JS_FIND_HEATMAP)
-        heatmap_element = heatmap_handle.as_element()
-        
-        if heatmap_element:
-            print("Found heatmap container. Capturing screenshot...")
-            if not dry_run:
-                await heatmap_element.scroll_into_view_if_needed()
-                await page.wait_for_timeout(1500)
-                await heatmap_element.screenshot(path="assets/thm-yearly-activity.png")
-                print("Saved screenshot to assets/thm-yearly-activity.png")
-            else:
-                print("[Dry-run] Skipping heatmap screenshot save.")
-        else:
-            print("WARNING: Heatmap container not found! Taking fallback full-page screenshot.")
-            if not dry_run:
-                await page.screenshot(path="assets/thm-yearly-activity.png")
-                
         # Fetch Google Cloud Skills Boost profile data
         url_gcp = "https://www.skills.google/public_profiles/85175627-c0be-4a34-9375-b21587ed7063"
         print(f"Navigating to Google Cloud Skills Boost: {url_gcp}")
@@ -396,16 +329,7 @@ def update_readme(username, top_rooms):
     stats_replacement = f"""<!-- thm-stats-start -->
 <div align="center">
   <a href="https://tryhackme.com/p/{username}" target="_blank">
-    <img src="assets/thm-stats.svg" alt="TryHackMe Stats" width="480" />
-  </a>
-</div>
-
-<br/>
-
-#### ⬡ TryHackMe Yearly Activity
-<div align="center">
-  <a href="https://tryhackme.com/p/{username}?tab=yearly-activity" target="_blank">
-    <img src="assets/thm-yearly-activity.png" alt="TryHackMe Yearly Activity" width="100%" style="border-radius: 6px; border: 1px solid #30363d;" />
+    <img src="assets/thm-stats.svg" alt="TryHackMe Stats" width="420" />
   </a>
 </div>
 <!-- thm-stats-end -->"""
